@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KenooScript V2 - File Cloud Storage & Dashboard</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d0e12;
+            color: #e2e8f0;
+        }
+        /* Custom background styling using the character image */
+        .bg-anime {
+            background-image: linear-gradient(to right, rgba(13, 14, 18, 0.95) 40%, rgba(13, 14, 18, 0.4) 70%, rgba(13, 14, 18, 0.1) 100%), url('bg-character.png');
+            background-size: cover;
+            background-position: right center;
+            background-repeat: no-repeat;
+        }
+        @media (max-width: 1024px) {
+            .bg-anime {
+                background-image: linear-gradient(to top, rgba(13, 14, 18, 0.98) 50%, rgba(13, 14, 18, 0.6) 100%), url('bg-character.png');
+                background-position: center top;
+            }
+        }
+        /* Neon glowing accents reminiscent of Solo Leveling aura */
+        .neon-border {
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.2);
+            border: 1px solid rgba(59, 130, 246, 0.4);
+        }
+        .neon-text-blue {
+            text-shadow: 0 0 8px rgba(56, 189, 248, 0.6);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0d0e12;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3b82f6;
+        }
+    </style>
+</head>
+<body class="bg-anime min-h-screen flex flex-col justify-between">
+
+    <!-- Header / Navbar -->
+    <header class="w-full backdrop-blur-md bg-[#0d0e12]/70 border-b border-slate-800 sticky top-0 z-50 px-6 py-4 flex justify-between items-center transition-all duration-300">
+        <div class="flex items-center space-x-3">
+            <div class="h-10 w-10 rounded-xl bg-gradient-to-tr from-blue-600 to-cyan-400 flex items-center justify-center shadow-lg shadow-blue-500/30">
+                <i class="fa-solid fa-code text-white text-lg"></i>
+            </div>
+            <div>
+                <span class="text-xl font-black tracking-wider text-white">Kenoo<span class="text-blue-500 neon-text-blue">Script</span></span>
+                <span class="ml-1 text-xs px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-400 font-semibold border border-blue-500/30">V2</span>
+            </div>
+        </div>
+        <div class="flex items-center space-x-4">
+            <a href="https://github.com" target="_blank" class="text-slate-400 hover:text-white transition-colors">
+                <i class="fa-brands fa-github text-xl"></i>
+            </a>
+            <div class="h-8 w-px bg-slate-800"></div>
+            <div class="flex items-center space-x-2 bg-slate-900/80 px-3 py-1.5 rounded-lg border border-slate-800 text-xs">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span class="text-slate-300 font-medium">System Active</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Section -->
+    <main class="flex-grow container mx-auto px-4 lg:px-8 py-10 flex flex-col lg:flex-row items-center lg:items-start gap-10">
+        
+        <!-- Left Side: Hero Text & Call to Action -->
+        <div class="w-full lg:w-1/2 flex flex-col justify-center text-center lg:text-left pt-6 lg:pt-16">
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-none mb-6">
+                Awaken Your <br class="hidden lg:inline">
+                <span class="bg-gradient-to-r from-blue-400 via-cyan-400 to-indigo-500 bg-clip-text text-transparent">Digital Storage</span>
+            </h1>
+            <p class="text-slate-400 text-base md:text-lg max-w-lg mx-auto lg:mx-0 mb-8 leading-relaxed">
+                Kelola, simpan, dan amankan script atau file Anda di dalam <span class="text-blue-400 font-medium">KenooScript V2</span>. Dashboard cloud kencang dengan visual premium bertema Monarch Aura.
+            </p>
+            
+            <!-- Quick Info Widgets -->
+            <div class="grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0 text-left mb-6">
+                <div class="bg-slate-900/60 backdrop-blur-md p-4 rounded-xl border border-slate-800/80">
+                    <p class="text-xs text-slate-500 uppercase tracking-wider font-semibold">Speed</p>
+                    <p class="text-lg font-bold text-white mt-1">Instant</p>
+                </div>
+                <div class="bg-slate-900/60 backdrop-blur-md p-4 rounded-xl border border-slate-800/80">
+                    <p class="text-xs text-slate-500 uppercase tracking-wider font-semibold">Security</p>
+                    <p class="text-lg font-bold text-blue-400 mt-1">Client-Side</p>
+                </div>
+                <div class="bg-slate-900/60 backdrop-blur-md p-4 rounded-xl border border-slate-800/80">
+                    <p class="text-xs text-slate-500 uppercase tracking-wider font-semibold">Database</p>
+                    <p class="text-lg font-bold text-cyan-400 mt-1">Local</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side: Interactive Storage Box -->
+        <div class="w-full lg:w-1/2 max-w-xl mx-auto">
+            <div class="bg-slate-900/75 backdrop-blur-xl rounded-2xl p-6 border border-slate-800 shadow-2xl neon-border transition-all duration-300">
+                
+                <!-- Box Header & Storage Status -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-800 pb-4 mb-6 gap-3">
+                    <div>
+                        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-folder-open text-blue-500"></i> File Manager Cabinet
+                        </h3>
+                        <p class="text-xs text-slate-400 mt-0.5">Unggah, simpan, dan unduh data Anda di sini</p>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-xs text-slate-400 mb-1">Penyimpanan Terpakai: <span id="storage-text" class="text-blue-400 font-bold">0%</span></div>
+                        <div class="w-32 bg-slate-800 h-2 rounded-full overflow-hidden inline-block">
+                            <div id="storage-bar" class="bg-gradient-to-r from-blue-500 to-cyan-400 h-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Drag & Drop Area -->
+                <div id="drop-zone" class="border-2 border-dashed border-slate-700 hover:border-blue-500 rounded-xl p-8 text-center bg-slate-950/40 cursor-pointer transition-all duration-300 group mb-6">
+                    <input type="file" id="file-input" class="hidden" multiple>
+                    <div class="text-slate-500 group-hover:text-blue-400 transition-colors mb-3">
+                        <i class="fa-solid fa-cloud-arrow-up text-4xl animate-bounce"></i>
+                    </div>
+                    <p class="text-sm font-medium text-slate-300 group-hover:text-white transition-colors">
+                        Tarik & Lepas file Anda ke sini, atau <span class="text-blue-400 group-hover:underline">Pilih File</span>
+                    </p>
+                    <p class="text-xs text-slate-500 mt-1">Mendukung format gambar, script, dokumen, atau berkas arsip.</p>
+                </div>
+
+                <!-- Files Section / Output List -->
+                <div>
+                    <div class="flex justify-between items-center mb-3">
+                        <h4 class="text-sm font-semibold text-slate-400 uppercase tracking-wider">Daftar Berkas Terunggah</h4>
+                        <button id="clear-all" class="text-xs text-rose-400 hover:text-rose-300 font-medium transition-colors hidden flex items-center gap-1">
+                            <i class="fa-solid fa-trash-can"></i> Bersihkan Semua
+                        </button>
+                    </div>
+                    
+                    <!-- File List Area -->
+                    <div id="file-list" class="space-y-2.5 max-h-60 overflow-y-auto pr-1">
+                        <!-- Empty State -->
+                        <div id="empty-state" class="text-center py-8 text-slate-600 text-sm">
+                            <i class="fa-solid fa-box-open text-2xl mb-2 block opacity-40"></i>
+                            Belum ada file yang disimpan dalam cabinet.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full border-t border-slate-900 bg-[#0d0e12]/90 px-6 py-4 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-2">
+        <p>&copy; 2026 <span class="text-slate-400 font-medium">KenooScript V2</span>. All Rights Reserved.</p>
+        <p>Powered by Tailwind & Client-Side LocalStorage</p>
+    </footer>
+
+    <!-- Logic JavaScript untuk Drive Aplikasi -->
+    <script>
+        const dropZone = document.getElementById('drop-zone');
+        const fileInput = document.getElementById('file-input');
+        const fileList = document.getElementById('file-list');
+        const emptyState = document.getElementById('empty-state');
+        const clearAllBtn = document.getElementById('clear-all');
+        const storageText = document.getElementById('storage-text');
+        const storageBar = document.getElementById('storage-bar');
+
+        // Event Listeners untuk Drag & Drop
+        dropZone.addEventListener('click', () => fileInput.click());
+        
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('border-blue-500', 'bg-blue-500/5');
+        });
+
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('border-blue-500', 'bg-blue-500/5');
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('border-blue-500', 'bg-blue-500/5');
+            handleFiles(e.dataTransfer.files);
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            handleFiles(e.target.files);
+        });
+
+        clearAllBtn.addEventListener('click', () => {
+            if(confirm('Apakah Anda yakin ingin menghapus semua berkas di sistem ini?')) {
+                localStorage.removeItem('kenoo_files');
+                loadFiles();
+            }
+        });
+
+        // Proses pembacaan file menjadi base64 data URL untuk LocalStorage
+        function handleFiles(files) {
+            let fileArray = JSON.parse(localStorage.getItem('kenoo_files')) || [];
+            
+            for (let file of files) {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = function () {
+                    // Cek jika ukuran data URL melebihi kapasitas sisa LocalStorage (rata-rata total max 5MB)
+                    try {
+                        const fileObj = {
+                            id: Date.now() + Math.random().toString(36).substr(2, 5),
+                            name: file.name,
+                            size: file.size,
+                            type: file.type,
+                            data: reader.result
+                        };
+                        fileArray.push(fileObj);
+                        localStorage.setItem('kenoo_files', JSON.stringify(fileArray));
+                        loadFiles();
+                    } catch (e) {
+                        alert('Penyimpanan Lokal penuh! Kurangi atau hapus berkas lama untuk mengunggah file baru.');
+                    }
+                }
+            }
+        }
+
+        // Render file dari database lokal browser
+        function loadFiles() {
+            const files = JSON.parse(localStorage.getItem('kenoo_files')) || [];
+            fileList.innerHTML = '';
+            
+            if (files.length === 0) {
+                fileList.appendChild(emptyState);
+                clearAllBtn.classList.add('hidden');
+                updateStorageMetrics(0);
+                return;
+            }
+
+            clearAllBtn.classList.remove('hidden');
+            let totalBytes = 0;
+
+            files.forEach(file => {
+                totalBytes += file.size;
+                
+                // Pilih ikon berkas yang sesuai berdasarkan tipe format
+                let iconClass = 'fa-file-lines text-slate-400';
+                if(file.type.includes('image')) iconClass = 'fa-file-image text-emerald-400';
+                else if(file.type.includes('video')) iconClass = 'fa-file-video text-amber-400';
+                else if(file.type.includes('pdf')) iconClass = 'fa-file-pdf text-rose-400';
+                else if(file.name.endsWith('.zip') || file.name.endsWith('.rar')) iconClass = 'fa-file-zipper text-yellow-500';
+                else if(file.name.endsWith('.js') || file.name.endsWith('.html') || file.name.endsWith('.css') || file.name.endsWith('.json')) iconClass = 'fa-file-code text-cyan-400';
+
+                const fileItem = document.createElement('div');
+                fileItem.className = "flex items-center justify-between p-3 bg-slate-950/60 border border-slate-800 rounded-xl hover:border-slate-700 transition-all duration-200 group/item";
+                fileItem.innerHTML = `
+                    <div class="flex items-center space-x-3 overflow-hidden">
+                        <div class="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center shrink-0">
+                            <i class="fa-solid ${iconClass} text-sm"></i>
+                        </div>
+                        <div class="overflow-hidden">
+                            <p class="text-sm font-medium text-slate-200 truncate pr-2 group-hover/item:text-white transition-colors" title="${file.name}">${file.name}</p>
+                            <p class="text-xs text-slate-500">${formatBytes(file.size)}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-1.5 shrink-0">
+                        <a href="${file.data}" download="${file.name}" class="h-8 w-8 rounded-lg bg-slate-900 hover:bg-blue-600/20 border border-slate-800 hover:border-blue-500/40 text-slate-400 hover:text-blue-400 flex items-center justify-center transition-all duration-200" title="Unduh">
+                            <i class="fa-solid fa-download text-xs"></i>
+                        </a>
+                        <button onclick="deleteFile('${file.id}')" class="h-8 w-8 rounded-lg bg-slate-900 hover:bg-rose-600/20 border border-slate-800 hover:border-rose-500/40 text-slate-400 hover:text-rose-400 flex items-center justify-center transition-all duration-200" title="Hapus">
+                            <i class="fa-solid fa-trash text-xs"></i>
+                        </button>
+                    </div>
+                `;
+                fileList.appendChild(fileItem);
+            });
+
+            // Hitung perkiraan kapasitas penyimpanan (maksimal lokal browser aman di kisaran 5MB)
+            const approxStoragePercentage = Math.min((JSON.stringify(files).length / (5 * 1024 * 1024)) * 100, 100);
+            updateStorageMetrics(approxStoragePercentage);
+        }
+
+        function deleteFile(id) {
+            let files = JSON.parse(localStorage.getItem('kenoo_files')) || [];
+            files = files.filter(f => f.id !== id);
+            localStorage.setItem('kenoo_files', JSON.stringify(files));
+            loadFiles();
+        }
+
+        function updateStorageMetrics(percentage) {
+            const formatted = percentage.toFixed(1) + '%';
+            storageText.innerText = formatted;
+            storageBar.style.width = formatted;
+            
+            if(percentage > 85) {
+                storageBar.className = "bg-gradient-to-r from-rose-500 to-orange-500 h-full transition-all duration-500";
+            } else {
+                storageBar.className = "bg-gradient-to-r from-blue-500 to-cyan-400 h-full transition-all duration-500";
+            }
+        }
+
+        function formatBytes(bytes, decimals = 2) {
+            if (!+bytes) return '0 Bytes'
+            const k = 1024
+            const dm = decimals < 0 ? 0 : decimals
+            const sizes = ['Bytes', 'KB', 'MB', 'GB']
+            const i = Math.floor(Math.log(bytes) / Math.log(k))
+            return `${parseFloat((bytes / Math.pow(k, i)).toFixed(dm))} ${sizes[i]}`
+        }
+
+        // Inisialisasi awal saat halaman dibuka
+        window.onload = loadFiles;
+    </script>
+</body>
+</html>
