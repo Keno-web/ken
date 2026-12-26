@@ -67,22 +67,71 @@ jobs:
           SETTINGS
           cat "$HOME/.config/godot/editor_settings-4.3.tres"
 
+      - name: Locate Godot project
+        run: |
+          set -e
+          PROJECT_FILE=$(find . -name project.godot -not -path '*/.godot/*' -not -path './.git/*' | head -n1)
+          if [ -z "$PROJECT_FILE" ]; then
+            echo "::error::project.godot tidak ditemukan di repository. File yang ada:"
+            find . -not -path './.git/*' -maxdepth 3 | head -60
+            exit 1
+          fi
+          PROJECT_DIR=$(dirname "$PROJECT_FILE")
+          echo "Project ditemukan di: $PROJECT_DIR"
+          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+          ls -la "$PROJECT_DIR"
+          if [ ! -f "$PROJECT_DIR/export_presets.cfg" ]; then
+            echo "export_presets.cfg tidak ada, membuat otomatis"
+            cat > "$PROJECT_DIR/export_presets.cfg" <<'PRESET'
+          [preset.0]
+          name="Android"
+          platform="Android"
+          runnable=true
+          dedicated_server=false
+          custom_features=""
+          export_filter="all_resources"
+          include_filter=""
+          exclude_filter=""
+          export_path="build/MotoRide3D.apk"
+          encryption_include_filters=""
+          encryption_exclude_filters=""
+          encrypt_pck=false
+          encrypt_directory=false
+
+          [preset.0.options]
+          custom_template/debug=""
+          custom_template/release=""
+          gradle_build/use_gradle_build=false
+          gradle_build/export_format=0
+          architectures/armeabi-v7a=true
+          architectures/arm64-v8a=true
+          package/unique_name="com.keno.motoride3d"
+          package/name="MotoRide 3D"
+          package/short_name="MotoRide"
+          version/code=1
+          version/name="1.0"
+          screen/immersive_mode=true
+          screen/orientation=1
+          permissions/internet=false
+          PRESET
+          fi
+
       - name: Import project
         run: |
           # --import membuat folder .godot (cache resource). Exit code non-zero
           # kadang muncul karena warning headless, jadi hasil akhirnya dicek di langkah export.
-          godot --headless --path . --import || true
+          godot --headless --path "$PROJECT_DIR" --import || true
 
       - name: Export APK (debug)
         run: |
-          mkdir -p build
-          godot --headless --path . --export-debug "Android" build/MotoRide3D.apk 2>&1 | tee export.log
-          test -s build/MotoRide3D.apk || { echo "::error::APK tidak terbentuk, cek log di atas"; exit 1; }
-          ls -lh build/
+          mkdir -p "$PROJECT_DIR/build"
+          godot --headless --path "$PROJECT_DIR" --export-debug "Android" build/MotoRide3D.apk 2>&1 | tee export.log
+          test -s "$PROJECT_DIR/build/MotoRide3D.apk" || { echo "::error::APK tidak terbentuk, cek log di atas"; exit 1; }
+          ls -lh "$PROJECT_DIR/build/"
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: MotoRide3D-Android-APK
-          path: build/MotoRide3D.apk
+          path: ${{ env.PROJECT_DIR }}/build/MotoRide3D.apk
           if-no-files-found: error
